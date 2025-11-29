@@ -46,8 +46,18 @@ actor_rollout_ref:
   # Timeout for operations executed against the process group
   nccl_timeout: 600
 
+  
+
   # Rollout model config.
   rollout:
+    agentgym_config:
+      task_name: babyai # Training task name of AgentGym.
+      env_addr: 'http://localhost:5000' # URL of the AgentGym environment server.
+      max_retries: 10 # Maximum retry times.
+      max_rounds: 10 # Maximum token length of a single response per turn.
+      timeout: 300 # timeout seconds.
+
+    send_interval: 0.01
 
     # for huge model, layered summon can save memory (prevent OOM) but make it slower
     layered_summon: False

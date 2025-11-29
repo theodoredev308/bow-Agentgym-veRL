@@ -1,0 +1,4 @@
+# Ray configuration to prevent resource exhaustion
+RAY_max_num_workers=4
+RAY_num_cpus=8
+

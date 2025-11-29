@@ -350,24 +350,25 @@ class RayPPOTrainer:
         Creates the train and validation dataloaders.
         """
         # TODO: we have to make sure the batch size is divisible by the dp size
-        from verl.trainer.main_ppo import create_rl_dataset, create_rl_sampler
+        # from verl.trainer.main_ppo import create_rl_dataset, create_rl_sampler
+        from verl.trainer.main_ppo import create_rl_sampler
 
-        if train_dataset is None:
-            train_dataset = create_rl_dataset(
-                self.config.data.train_files,
-                self.config.data,
-                self.tokenizer,
-                self.processor,
-                max_samples=self.config.data.get("train_max_samples", -1),
-            )
-        if val_dataset is None:
-            val_dataset = create_rl_dataset(
-                self.config.data.val_files,
-                self.config.data,
-                self.tokenizer,
-                self.processor,
-                max_samples=self.config.data.get("val_max_samples", -1),
-            )
+        # if train_dataset is None:
+        #     train_dataset = create_rl_dataset(
+        #         self.config.data.train_files,
+        #         self.config.data,
+        #         self.tokenizer,
+        #         self.processor,
+        #         max_samples=self.config.data.get("train_max_samples", -1),
+        #     )
+        # if val_dataset is None:
+        #     val_dataset = create_rl_dataset(
+        #         self.config.data.val_files,
+        #         self.config.data,
+        #         self.tokenizer,
+        #         self.processor,
+        #         max_samples=self.config.data.get("val_max_samples", -1),
+        #     )
         self.train_dataset, self.val_dataset = train_dataset, val_dataset
 
         if train_sampler is None:

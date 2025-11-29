@@ -83,6 +83,7 @@ _ROLLOUT_REGISTRY = {
     ("vllm", "async"): "verl.workers.rollout.vllm_rollout.vLLMAsyncRollout",
     ("sglang", "sync"): "verl.workers.rollout.sglang_rollout.sglang_rollout.SGLangRollout",
     ("sglang", "async"): "verl.workers.rollout.sglang_rollout.sglang_rollout.ServerAdapter",
+    ("agentgym_vllm", "sync"): "verl.workers.rollout.agentgym_vllm_rollout.agentgym_vllm_rollout.AgentGymvLLMRollout",
 }
 
 

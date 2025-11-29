@@ -204,6 +204,15 @@ class RolloutConfig(BaseConfig):
     skip_tokenizer_init: bool = False
 
     quantization: Optional[str] = None
+    
+    # AgentGym configuration for environment-based training
+    agentgym_config: Optional[dict] = None
+    
+    # Send interval for AgentGym requests (in seconds)
+    send_interval: float = 0.01
+    
+    # Directory to save rollout logs for debugging (None to disable)
+    rollout_log_dir: Optional[str] = None
 
     def __post_init__(self):
         """Validate the rollout config"""
